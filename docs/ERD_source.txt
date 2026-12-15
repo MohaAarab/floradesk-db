@@ -1,0 +1,64 @@
+table categories as cat{
+  id integer  [pk,increment]
+  name varchar(100) [not null, unique]
+}
+
+Table plants {
+  id integer [primary key, increment]
+  name varchar(100) [not null]
+  price decimal(8,2) [not null,check: `price >0`]
+  category_id integer  [not null,Ref : > cat.id ]
+  stock integer [not null,check: `stock >=0`]
+  alerte integer [not null,check: `alerte >0`]
+  }
+
+Table suppliers as sup{
+    id integer [pk,increment]
+    name varchar(50) [not null]
+    city varchar(50) [not null]
+    tele text [not null]
+}
+
+Table clients{
+    id integer [pk,increment]
+    name varchar(50) [not null]
+    city varchar(50) [not null]
+    phone text [not null]
+    email varchar(200) [not null, unique]
+}
+
+Enum status_type {
+  pending
+  delivered
+  cancelled
+}
+
+Table orders as ord {
+    id integer [pk ,increment]
+    date date [not null,default: `now()`]
+    client_id integer [not null,ref: > clients.id]
+    status status_type [not null,default: 'pending']
+}
+
+Table plant_suppliers {
+  plant_id integer [ref:> plants.id]
+  supplier_id integer [ref:> sup.id]
+  purchase_price decimal(8,2) [not null ,check: `purchase_price > 0 `]
+
+  indexes {
+    (plant_id,supplier_id) [pk]
+  }
+}
+
+Table order_items {
+  order_id integer [ref:> ord.id]
+  plant_id integer [ref:> plants.id]
+  unit_price decimal(8,2) [not null ,check: `unit_price > 0 `]
+  quantity integer [not null ,check: `quantity > 0 `]
+
+  indexes {
+    (plant_id,order_id) [pk]
+  }
+}
+
+
