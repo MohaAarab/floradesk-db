@@ -1,4 +1,4 @@
-table categories as cat{
+Table categories as cat{
   id integer  [pk,increment]
   name varchar(100) [not null, unique]
 }
